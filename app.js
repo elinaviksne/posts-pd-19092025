@@ -10,12 +10,9 @@ async function getPosts() {
 
     try {
         const response = await fetch(url);
-
-
         const data = await response.json();
         console.log(data);
-        postList(data);
-
+        posts.innerHTML = data.map(postList);
     } catch (e) {
         console.log("error" + e.message);
     }
@@ -23,7 +20,5 @@ async function getPosts() {
 }
 
 function postList(data) {
-    const newData = data.map(
-
-    );
+    return [data.title, data.body].join(" ");
 }
