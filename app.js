@@ -1,4 +1,29 @@
 const amount = document.getElementById("post-amount");
-const status = document.getElementById("status");
+const statusBar = document.getElementById("status");
 const posts = document.getElementById("post-list");
+const btn = document.getElementById("btn");
 
+btn.addEventListener('click', getPosts);
+
+async function getPosts() {
+    const url = "https://jsonplaceholder.typicode.com/posts ";
+
+    try {
+        const response = await fetch(url);
+
+
+        const data = await response.json();
+        console.log(data);
+        postList(data);
+
+    } catch (e) {
+        console.log("error" + e.message);
+    }
+
+}
+
+function postList(data) {
+    const newData = data.map(
+
+    );
+}
